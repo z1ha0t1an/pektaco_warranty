@@ -798,18 +798,26 @@
             spinner.style.display = "block";
 
             // 数据提交逻辑
-            const formData = new FormData();
-            formData.append('order_id', orderInput.value);
-            formData.append('email', emailInput.value);
-            formData.append('name', document.getElementById('user-name').value);
-            formData.append('source', source || 'direct');
-            formData.append('created_at', new Date().toISOString());
+            const platform = new URLSearchParams(window.location.search).get('platform') || navigator.platform || '';
+            const payload = {
+                orderId: orderInput.value,
+                email: emailInput.value,
+                name: document.getElementById('user-name').value,
+                source: source || 'direct',
+                platform: platform,
+                createdAt: new Date().toISOString()
+            };
 
-            const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxwNCJpNDCJSS2K5L7kabGo6pgLdG9bBLHnVHmirjSIEZr4VbnLRrGpcq0KCkoHUms8kg/exec"; // Google Apps Script URL
-
-            const submitAction = SUBMIT_URL 
-                ? fetch(SUBMIT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
-                : new Promise(resolve => setTimeout(resolve, 1500));
+            const submitAction = fetch('/api/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error('Request failed');
+                }
+                return response.json().catch(() => ({}));
+            });
 
             submitAction
                 .then(() => {

@@ -1,0 +1,125 @@
+<!-- 1. Top Banner -->
+    <div class="top-banner">
+        Hydrate Your Furry Friends with Love 🐾
+    </div>
+
+    <!-- 2. Navbar with Logo -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- 替换为您的 Pektaco Logo 链接，这里假设您下载了图片并命名为 pektaco-logo.png，或者使用在线链接 -->
+            <img 
+                src="./logo.png" 
+                alt="Pektaco"
+                style="height: 120px; width: auto;"
+            >
+            <!-- 备注：为了演示方便，我使用了占位，您需要将您的图片放在项目根目录并引用 -->
+        </div>
+    </nav>
+
+    <!-- Review Wrapper for Floating Cards -->
+    <div id="review-wrapper">
+        <!-- JS will populate cards here -->
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            
+            <!-- STATE A: 激活表单 -->
+            <div id="state-a">
+                <div class="hero-section">
+                    <h1 class="headline">Activate Your Pektaco Warranty</h1>
+                    <p class="sub-headline">Get 12-Month Coverage & VIP Support for your Pet Water Fountain.</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-wrapper">
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">Step 1 / 2</div>
+                </div>
+
+                <form id="activation-form">
+                    <!-- Order ID -->
+                    <div class="form-group">
+                        <label class="input-label" for="order-id">Order ID</label>
+                        <input type="text" id="order-id" class="form-input" placeholder="Check your Amazon/Shopify order email" autocomplete="off">
+                        <div class="error-msg" id="error-order">Order ID must be at least 5 digits.</div>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label class="input-label" for="user-name">Full Name</label>
+                        <input type="text" id="user-name" class="form-input" placeholder="Your Name">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="input-label" for="user-email">Email Address <span style="color:red">*</span></label>
+                        <input type="email" id="user-email" class="form-input" placeholder="name@example.com">
+                        <div class="error-msg" id="error-email">Please enter a valid email address.</div>
+                    </div>
+
+                    <!-- Checkbox -->
+                    <label class="checkbox-group" for="terms-check">
+                        <input type="checkbox" id="terms-check" required>
+                        <span>I agree to the <a href="#" style="color:inherit;text-decoration:underline;">Privacy Policy</a> & Terms.</span>
+                    </label>
+
+                    <!-- CTA Button -->
+                    <button type="submit" class="btn-primary" id="btn-submit">
+                        <span class="spinner"></span>
+                        <span class="btn-text">ACTIVATE WARRANTY</span>
+                    </button>
+                </form>
+            </div>
+            <!-- End State A -->
+
+
+            <!-- STATE B: 成功与转化 -->
+            <div id="state-b">
+                <div class="success-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                
+                <h2 class="headline">Activation Successful!</h2>
+                <p class="sub-headline">Your Pektaco fountain is now fully covered.</p>
+
+                <!-- Upsell Card -->
+                <div class="upsell-card">
+                    <span class="upsell-tag">Paw-some Invite 🐾</span>
+                    <h3 class="upsell-title">Wait! One more thing...</h3>
+                    <p class="upsell-desc">
+                        Become a <strong>Pektaco Product Tester</strong>. <br>
+                        Test our newest pet gear for FREE.
+                    </p>
+                    
+                    <a href="https://www.instagram.com/encool_official/" target="_blank" class="btn-instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        Follow Us to Apply
+                    </a>
+                    
+                    <p style="margin-top:12px; font-size: 12px; color: #999;">
+                        We select testers from our Instagram followers.
+                    </p>
+                </div>
+
+                <a href="#" class="secondary-link">No thanks, return to homepage</a>
+            </div>
+            <!-- End State B -->
+
+        </div>
+    </div>
+    
+    <footer class="footer">
+        © 2026 Pektaco. All rights reserved.
+    </footer>
+
+    <canvas id="confetti-canvas"></canvas>

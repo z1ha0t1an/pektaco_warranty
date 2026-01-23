@@ -15,6 +15,7 @@ export async function POST(request) {
   const toList = process.env.RESEND_TO
     ? process.env.RESEND_TO.split(',').map((value) => value.trim()).filter(Boolean)
     : (email ? [email] : []);
+  const appsScriptUrl = process.env.APPS_SCRIPT_URL;
 
   if (!apiKey) {
     return NextResponse.json({ error: 'Missing RESEND_API_KEY' }, { status: 500 });
@@ -27,6 +28,26 @@ export async function POST(request) {
   const resend = new Resend(apiKey);
 
   try {
+    if (appsScriptUrl) {
+      const sheetPayload = new URLSearchParams({
+        order_id: orderId || '',
+        name: name || '',
+        email: email || '',
+        source: source || '',
+        created_at: createdAt || '',
+      });
+
+      const sheetResponse = await fetch(appsScriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: sheetPayload.toString(),
+      });
+
+      if (!sheetResponse.ok) {
+        return NextResponse.json({ error: 'Failed to write to Google Sheet' }, { status: 502 });
+      }
+    }
+
     const { data, error } = await resend.emails.send({
       from: `Pektaco <${fromAddress}>`,
       to: toList,
